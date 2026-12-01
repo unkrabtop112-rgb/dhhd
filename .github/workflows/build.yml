@@ -32,7 +32,21 @@ jobs:
                   versionName '1.0'
               }
 
+              // Fixed key so every CI build is signed the same way and can be installed over the previous one.
+              signingConfigs {
+                  shake {
+                      storeFile file('shakefall.p12')
+                      storePassword 'android'
+                      keyAlias 'shakefall'
+                      keyPassword 'android'
+                      storeType 'pkcs12'
+                  }
+              }
+
               buildTypes {
+                  debug {
+                      signingConfig signingConfigs.shake
+                  }
                   release {
                       minifyEnabled false
                   }
@@ -50,6 +64,55 @@ jobs:
               // Physics engine, packaged into the module APK.
               implementation 'org.jbox2d:jbox2d-library:2.2.1.1'
           }
+          __EOF__
+          mkdir -p 'app'
+          cat > 'app/shakefall.p12.b64' <<'__EOF__'
+          MIIKOgIBAzCCCeQGCSqGSIb3DQEHAaCCCdUEggnRMIIJzTCCBbQGCSqGSIb3DQEHAaCCBaUEggWh
+          MIIFnTCCBZkGCyqGSIb3DQEMCgECoIIFQDCCBTwwZgYJKoZIhvcNAQUNMFkwOAYJKoZIhvcNAQUM
+          MCsEFMjL7Owg7kD18Ss+NfXzoSd5Usv7AgInEAIBIDAMBggqhkiG9w0CCQUAMB0GCWCGSAFlAwQB
+          KgQQPY2xA61BhbSSLSgDWaINyQSCBNA9Fed07Umi1BI6LNj6otPsSPRWnfyOXQ/2Is4WnUzNFzx+
+          +/j9Zi7nq/5YBD9I4B3njjqRMpj3tcYXFV283LUR7YugW6ygEg/c3TBIO+slptdUNfBigTNa0QkY
+          k+X8pXPgCs5BDWRr47sZuZU8ZIL9vSz+kM2/jZ0qHXkFVj7kC907Su2frFmEp7m1Ea39if3KNDQs
+          md+Vmv2KS1QD9sOz0TkhYlEwB4Lp5OtB2A5p+3LHM55LqZQyh3HvBBF0rgvoH/N5KQboDguk5Ibv
+          zDxVdVwxdHIYsPhxEzym18dwX1UxvcabhZLRQhrZ5KYThesf3hAe+NJfdsTafJTbqKnB/MucMXJ+
+          YLejf41JUzjvnI7vbabIqzsa0hScoCCgVHUrIG7WWnHtvITCh8uvx2g5Khl1qWkU/qN8ce6oDmKy
+          hsVr3dQsrePsPGguV+Ge5RUrdGK7yzdu3L24JVazJdzN7GKX+yZkyQRu9Ra/OArY04ej8I5f6LWE
+          1fPKUhoVZDM2bNQmI5bgXIYRy61b8FCE9qIvwlpAkfsD2LtCrhVjnqYtgdC1+0nN5FpTyeRwzZ5f
+          tbsSywYHVZkrXukbBopXqiro4udfnXS7g5rN3axodRyK8ETLcBYFxqN9kc9AmaSq/A7gumbcN8jv
+          doBVf+DgcSBP4qZc60B39PUphvpYnSDyrfIgKu9QqVfN7ZEUA+W4VJcSCPKDI4U40YtMb3yXLmW7
+          2I8HOH1rpO4tWbK74IQdrcpegRy4+yeFmw6zawkh9hzm5nh+PQ18RCc9/ssrqtIwLXMlude5GK2o
+          JjyD4tcZRyG+UGjF06Sry2fOa0r8GYdzMnjj4ZIQeY+mN5pv82KCa4iG3RN4SYtPQ/L8deLfBr8l
+          ZH4DWjYrFyPQCy+EEhm8jn51KPI0rXubAKsF2x4IidmeofQYtHQOMakxUaGofHjIaCAf46sHN6VR
+          DHAdMlpgRyKGf4NPJ94KbAVJ9tlqIMLU/zc4oB/RiCirmPKGqUhWRs9etbcFF3KZ9J64ZHXCq893
+          RvOHsk34QfVIx6mx2l/BgIuHMCS3hym8Gssiy3lmUXpYzM27jAnJ2DrGtPVGxAoSsN37Kjmk31aP
+          zQJDnv0Z471Pa58YL/BfKIxhcA5ICjAjKvYxJbn1qye0pPHgfi34GnHddWpLk/y0+P3pkEu5Dkd7
+          u5mkf2Q0MbPrNPt3b6F1IuZ9X5/49Qy7Ox8pTtssFILqYqkwAl90nJJ4u6Ou7GlDnNXwHiihBcQB
+          EpFDcPxbCL+PR3MCh6YpaZM9xVIO8YdDHDGU1wQ2qZAqDrU4JTZD3Lg+auqgSmHjQ4H9rg/EVFmO
+          JfF1UeuMBSZe+rnXShEYLG2vZbjW7njHG9NTsM7Z2gd0x7Mq7UlXQdadY9kwbrWKE2sohzIFn35c
+          2UP6kjV3k4lt6hwyM4rNUIYc+fg6+4TNB2hhN9/QI4rNrjSSXixopjKujRwJisWTjHv26Wo+SwEz
+          pF3dDSfiDDD9Nksqy7oRJjSSssgbruQ8oXVd8ApnyiWX3lv1b87nl3ebKDmtXpepvUa/wTf+ep7S
+          ebT3+jVc7dF5g6y2oIXJfp1Y/JIWlWHHFrHgxyxf4z4y+6mWxMMYrN5famuj8V8idK1NtlYE0Gdc
+          bTFGMCEGCSqGSIb3DQEJFDEUHhIAcwBoAGEAawBlAGYAYQBsAGwwIQYJKoZIhvcNAQkVMRQEElRp
+          bWUgMTc5NjEwNDc1NTY1NDCCBBEGCSqGSIb3DQEHBqCCBAIwggP+AgEAMIID9wYJKoZIhvcNAQcB
+          MGYGCSqGSIb3DQEFDTBZMDgGCSqGSIb3DQEFDDArBBRxfcrJAGsQaq2CW2PatERSZ749TwICJxAC
+          ASAwDAYIKoZIhvcNAgkFADAdBglghkgBZQMEASoEEOHk8NmnTM/qmIZCvKmH8vSAggOA9NDXmUYu
+          adsI7PId41J+4SteHX99XHq1Cfp5507kuBB1iJuZbt8zMlo85ku6haBe+URwDojVSqmLvAmC/aNv
+          M9M8aWTduRjRcGueCdE5/ZVfMlSwhghejQoVYMCKnzR9vBc3DPbcvcjokulJH4kxAr5OXNiHz9sO
+          pWRa2CisX0fQeDxfiWyhlUyO/EVzKtu57a/tpZIphjdveh4QJUv6yQghqPKl98GkT236uR8o1VTa
+          htlvvkNVw2BYgNmLZwWiqcQC8T/Cp5o8oZSw4AN/ERKeq1QAnufVc1Yo0DP9K5tVC4a0IXX6e9Jg
+          T6YVnGoPYc30TPd7PN2OdLsYLz1OOJcP/Xt7itp2D39coKqCxI022D0X7lkzNxszZ5K/Asp+E8Uq
+          z3qgasQCbFZ4zy/boclJjrPlhv+I1NFaLg+//Rs3OPnEPKspcJNMqeInqrJnYOkJhythHobrV4ZL
+          bOTEFlbdk2lzogZCVnMJDCgGPF/A5Hq2HYhKvHx6eicaNwLO6boMh2AIJVCH3EooBoBqL7H8+CnB
+          lU3VeAWClqnjp8ZesXxqR+207aAkYsFEMB/KJM8bI/FAd5wfnVIEX+mwSA8hyTMTFjPtylbYqhHu
+          tDCqrRxK8lFnGniCGVga9NkBXXU3UHPbt7TlVtndBWrWojTkWGEyrWtco+Xdf0CuP2Gm6n8R5mL2
+          CI/J/sXzb/WPWU4Ldry9SpLqWBAi1+YHj8N+z5XaDHdX64/bcgZsEpx1ExMOkW7Z8wYYexK88dzV
+          FHoPsACToijTmA1zS+0dUTsWyT6Pakze7x89dGbH71REv+XOl5mnUiyy0ugJtYITkTSkY/95MkYP
+          4+XFz0eu+OXWCvVgsO+Ey8o6VIkuqWqnesV3qvsWrJJU2/FGzwkWJK/oqCghJuohverEIXgEFKWG
+          S8UvHGRxCEDjU3pmTSwlfIzLsQ00tmwnxxX0/+Hpr8PDx7wDeQc0UK59mNGEDVF+xLZhOWJiH4i8
+          czLNYKBa/KrwkBadttZPytiQzVpOUytITd/yxQURAXwL7SiccRw6dP3NY+aN/3NFhE6WXP7ourZH
+          H/1Fd48FN6lrKRtrFNe4qdCAUb5EnmxtLf0N+ygsxbCdXF5vSx0yWpJbqBteQ4KAuBBUKQIOaAPV
+          ey44ppcrFki0xVhwK9mNVE2C8B3JiNkSqdmLpTon5iW4sQMwTTAxMA0GCWCGSAFlAwQCAQUABCCb
+          KwBNcAu9bnEiJ4DGxPh/l+7j/Wk7UC47q4CkQpjZ3QQUDLB2NQsEji8SWp19liIZavNDfsACAicQ
           __EOF__
           mkdir -p 'app/src/main'
           cat > 'app/src/main/AndroidManifest.xml' <<'__EOF__'
@@ -1234,6 +1297,7 @@ jobs:
               }
           }
           __EOF__
+          base64 -d app/shakefall.p12.b64 > app/shakefall.p12
           echo "project written:"
           find . -type f | sort
 
